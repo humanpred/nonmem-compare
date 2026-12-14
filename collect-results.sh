@@ -56,7 +56,7 @@ COMPLETE=$(find . -mindepth 3 -maxdepth 3 -name "*.lst" \
   -not -path "./nlmixr2test/*" \
   -not -path "./Pharmacometrics-Docker/*" | \
   while read -r f; do
-    tail -2 "$f" 2>/dev/null | head -1 | grep -qF "Stop Time:" && echo ok
+    if tail -2 "$f" 2>/dev/null | head -1 | grep -qF "Stop Time:"; then echo ok; fi
   done | wc -l)
 
 INCOMPLETE=$(find . -mindepth 3 -maxdepth 3 -name "*.lst" \
@@ -64,7 +64,7 @@ INCOMPLETE=$(find . -mindepth 3 -maxdepth 3 -name "*.lst" \
   -not -path "./nlmixr2test/*" \
   -not -path "./Pharmacometrics-Docker/*" | \
   while read -r f; do
-    tail -2 "$f" 2>/dev/null | head -1 | grep -qF "Stop Time:" || echo bad
+    if ! tail -2 "$f" 2>/dev/null | head -1 | grep -qF "Stop Time:"; then echo bad; fi
   done | wc -l)
 
 echo "Results found:"
@@ -104,8 +104,8 @@ trap 'rm -f "$TMPLIST"' EXIT
 
 # Per-tag result files — find tag dirs (NAME-ubuntu*-gfortran*-{amd64,arm64})
 find . -maxdepth 1 -type d \
-  -name '*-ubuntu*-gfortran*-amd64' \
-  -o -name '*-ubuntu*-gfortran*-arm64' 2>/dev/null | sort | \
+  \( -name '*-ubuntu*-gfortran*-amd64' -o -name '*-ubuntu*-gfortran*-arm64' \) \
+  2>/dev/null | sort | \
 while read -r tagdir; do
   tagdir="${tagdir#./}"
   for subdir in ode solved; do
@@ -116,7 +116,7 @@ while read -r tagdir; do
       find "$dir" -maxdepth 1 -name "*.${ext}" ! -path "*-run/*" 2>/dev/null
     done
     # .failures
-    [[ -f "$dir/.failures" ]] && echo "$dir/.failures"
+    if [[ -f "$dir/.failures" ]]; then echo "$dir/.failures"; fi
   done
 done >> "$TMPLIST"
 

@@ -235,7 +235,7 @@ already-completed `.lst` files.
 
 This creates a timestamped archive (e.g., `nonmem-results-20260413-120000.tar.xz`)
 containing all `.lst`, `.ext`, `.cov`, `.cor`, `.coi`, `.phi`, `.xml`, `.grd`,
-`.shk`, `.shm`, `.clt`, `.cpu`, `.nmfe.log`, and `.failures` files, plus
+`.shk`, `.shm`, `.clt`, `.cpu`, `.nmfe.log`, `.nmfe2.log`, and `.failures` files, plus
 `system_details.txt`. Extract it with `tar -xJf nonmem-results-*.tar.xz`.
 
 The archive stores files ordered by file name, so each model's output from every

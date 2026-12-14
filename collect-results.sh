@@ -17,6 +17,7 @@
 #
 # Output files included per run:
 #   .lst .ext .cov .cor .coi .phi .xml .grd .shk .shm .clt .cpu .nmfe.log
+#   .nmfe2.log (a second nmfe log, present for a few crashed runs)
 # Directory-level files included:
 #   .failures  system_details.txt
 #
@@ -102,7 +103,7 @@ echo "Building archive..."
 # Collect paths to include:
 #   - system_details.txt (top-level)
 #   - tag/ode/*.lst, *.ext, *.cov, *.cor, *.coi, *.phi, *.xml,
-#                   *.grd, *.shk, *.shm, *.clt, *.cpu, *.nmfe.log, .failures
+#                   *.grd, *.shk, *.shm, *.clt, *.cpu, *.nmfe.log, *.nmfe2.log, .failures
 #   - tag/solved/* same extensions
 #
 # Exclude: -run/ subdirectories and any build artifacts
@@ -124,7 +125,7 @@ while read -r tagdir; do
     dir="$tagdir/$subdir"
     [[ -d "$dir" ]] || continue
     # Output files
-    for ext in lst ext cov cor coi phi xml grd shk shm clt cpu nmfe.log; do
+    for ext in lst ext cov cor coi phi xml grd shk shm clt cpu nmfe.log nmfe2.log; do
       find "$dir" -maxdepth 1 -name "*.${ext}" ! -path "*-run/*" 2>/dev/null
     done
     # .failures

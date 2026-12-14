@@ -241,8 +241,15 @@ containing all `.lst`, `.ext`, `.cov`, `.cor`, `.coi`, `.phi`, `.xml`, `.grd`,
 The archive stores files ordered by file name, so each model's output from every
 build is adjacent and xz compresses the near-identical copies as differences. For
 196 builds this is about 23 MB, against 315 MB for a zip of the same files, and is
-small enough to commit or attach to a GitHub release. File contents are unchanged;
-owner, group and modification time are fixed so the archive is reproducible.
+small enough to commit. File contents are unchanged; owner, group and modification
+time are fixed so the archive is reproducible.
+
+The results of the current run are committed as `nonmem-results.tar.xz` at the top
+of the repository. To refresh it after a new run:
+
+```bash
+./collect-results.sh --output nonmem-results.tar.xz
+```
 
 ## Known issues
 

@@ -7,7 +7,6 @@
 system_details.txt
 nonmem-results.zip
 nonmem-results-*.zip
-nonmem-results-*.tar.xz
 
 # NONMEM passwords and license files — NEVER commit these
 nonmem_passwords.conf

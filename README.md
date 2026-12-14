@@ -18,7 +18,7 @@ nonmem-compare/
 ├── setup_user.sh               # User setup (run as target user once)
 ├── setup-docker-pull.sh        # Pull Docker images from ECR
 ├── setup-docker-build.sh       # Build Docker images from source
-├── collect-results.sh          # Package results into a zip file
+├── collect-results.sh          # Package results into a .tar.xz archive
 ├── nlmixr2test/                # Submodule: nlmixr2/nlmixr2test (CTL/data files)
 └── Pharmacometrics-Docker/     # Submodule: NONMEM Docker image build tooling
 ```
@@ -233,10 +233,16 @@ already-completed `.lst` files.
 ./collect-results.sh
 ```
 
-This creates a timestamped zip file (e.g., `nonmem-results-20260413-120000.zip`)
+This creates a timestamped archive (e.g., `nonmem-results-20260413-120000.tar.xz`)
 containing all `.lst`, `.ext`, `.cov`, `.cor`, `.coi`, `.phi`, `.xml`, `.grd`,
 `.shk`, `.shm`, `.clt`, `.cpu`, `.nmfe.log`, and `.failures` files, plus
-`system_details.txt`.
+`system_details.txt`. Extract it with `tar -xJf nonmem-results-*.tar.xz`.
+
+The archive stores files ordered by file name, so each model's output from every
+build is adjacent and xz compresses the near-identical copies as differences. For
+196 builds this is about 23 MB, against 315 MB for a zip of the same files, and is
+small enough to commit or attach to a GitHub release. File contents are unchanged;
+owner, group and modification time are fixed so the archive is reproducible.
 
 ## Known issues
 
